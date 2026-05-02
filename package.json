@@ -1,0 +1,26 @@
+{
+  "name": "mimo-butler",
+  "version": "1.0.0",
+  "description": "Personal productivity AI assistant powered by OpenClaw + MiMo",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "schedule": "node src/scheduler.js"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "automation",
+    "openclaw",
+    "mimo",
+    "productivity"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "node-cron": "^3.0.3",
+    "node-fetch": "^3.3.2"
+  }
+}
