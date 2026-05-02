@@ -9,12 +9,19 @@ export class Butler {
     this.timezone = config.timezone || 'Asia/Shanghai';
     this.apiKey = config.mimoApiKey;
     this.baseUrl = 'https://api.xiaomimimo.com/v1';
+    this.demoMode = !this.apiKey; // 无 API Key 时自动启用演示模式
   }
 
   /**
    * 调用 MiMo API 进行推理
    */
   async callMiMo(prompt, options = {}) {
+    // 演示模式：返回模拟结果
+    if (this.demoMode) {
+      console.log('  [演示模式] 模拟 MiMo API 响应...');
+      return this.mockResponse(prompt);
+    }
+
     const response = await fetch(`${this.baseUrl}/chat/completions`, {
       method: 'POST',
       headers: {
@@ -185,5 +192,87 @@ ${mockData.todos.map(t => `- ${t}`).join('\n')}
       week: { input: 85000, output: 42000 },
       month: { input: 320000, output: 168000 }
     };
+  }
+
+  /**
+   * 演示模式：模拟 AI 响应
+   */
+  mockResponse(prompt) {
+    // 模拟不同场景的响应
+    if (prompt.includes('每日摘要') || prompt.includes('今日摘要')) {
+      return `
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 今日摘要 (2026/5/2)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ 需立即处理：
+  • 张三邮件「项目进度更新」- 请在 12:00 前回复
+  • 周会准备 - 需整理本周数据报告
+
+📅 今日时间安排建议：
+  09:00-10:00 ✅ 回复张三邮件
+  10:00-12:00 ✅ 完成周报
+  12:00-13:00 🍜 午休
+  14:00-15:00 ✅ 准备周会材料
+  15:00-16:00 📅 周会
+  16:00-17:00 ✅ 部署新版本
+  17:00-17:30 📅 代码评审
+
+⚠️ 提醒事项：
+  • 淘宝包裹已签收，记得取件
+  • GitHub PR 已合并，可拉取最新代码
+  • 会议前确认会议室和投影设备可用
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+预计今日 Token 消耗：~15,000
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+`;
+    }
+
+    if (prompt.includes('邮件')) {
+      return `
+📧 邮件分析结果
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔴 需立即回复：
+  • 张三「项目进度更新」- 含关键决策点
+
+🟡 包含行动项：
+  • GitHub「PR merged」- 需拉取代码测试
+
+⚪ 通知类：
+  • 淘宝「包裹已签收」- 无需操作
+
+建议处理顺序：张三邮件 → 拉取代码 → 其他
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+`;
+    }
+
+    if (prompt.includes('日程') || prompt.includes('会议')) {
+      return `
+📅 日程提醒
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+下一个日程：15:00 周会
+准备建议：
+  • 准备本周项目进度 PPT
+  • 整理关键数据指标
+  • 确认会议室设备
+
+时间冲突：无
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+`;
+    }
+
+    // 默认响应
+    return `
+🤖 mimo-butler 已收到你的请求
+
+（演示模式：实际运行时会调用 MiMo API 生成智能响应）
+
+提示：设置 MIMO_API_KEY 环境变量以启用真实 AI 推理。
+`;
   }
 }
